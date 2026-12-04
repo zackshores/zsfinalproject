@@ -1,0 +1,267 @@
+const images = [
+
+    {
+        src: "images/case.png",
+        alt: "Case",
+        label: "Case"
+    },
+
+    {
+        src: "images/open-case.png",
+        alt: "Open Case",
+        label: "Open Case"
+    },
+
+    {
+        src: "images/earbuds.png",
+        alt: "Earbuds",
+        label: "Earbuds"
+    },
+
+    {
+        src: "images/in-ear.png",
+        alt: "In Ear",
+        label: "In Ear"
+    }
+
+];
+
+const image =
+document.getElementById(
+    "translatorImage"
+);
+
+const imageLabel =
+document.getElementById(
+    "imageLabel"
+);
+
+let currentImage = 0;
+
+function updateGallery(){
+
+    if(!image) return;
+
+    image.src =
+        images[currentImage].src;
+
+    image.alt =
+        images[currentImage].alt;
+
+    imageLabel.textContent =
+        images[currentImage].label;
+
+}
+
+if(image){
+
+    updateGallery();
+
+    document
+    .getElementById("nextBtn")
+    .addEventListener("click", () => {
+
+        currentImage++;
+
+        if(currentImage >= images.length){
+            currentImage = 0;
+        }
+
+        updateGallery();
+
+    });
+
+    document
+    .getElementById("prevBtn")
+    .addEventListener("click", () => {
+
+        currentImage--;
+
+        if(currentImage < 0){
+            currentImage = images.length - 1;
+        }
+
+        updateGallery();
+
+    });
+
+    document
+    .querySelectorAll(".thumb-btn")
+    .forEach(button => {
+
+        button.addEventListener(
+            "click",
+            () => {
+
+                currentImage =
+                parseInt(
+                    button.dataset.index
+                );
+
+                updateGallery();
+
+            }
+        );
+
+    });
+
+}
+const productSelect =
+document.getElementById("product");
+
+const shippingSelect =
+document.getElementById("shipping");
+
+const quantityInput =
+document.getElementById("quantity");
+
+const productTotal =
+document.getElementById("productTotal");
+
+const shippingTotal =
+document.getElementById("shippingTotal");
+
+const grandTotal =
+document.getElementById("grandTotal");
+
+function updateTotals(){
+
+    const productPrice =
+        Number(productSelect.value);
+
+    const shippingPrice =
+        Number(shippingSelect.value);
+
+    const quantity =
+        Number(quantityInput.value);
+
+    const itemCost =
+        productPrice * quantity;
+
+    const finalTotal =
+        itemCost + shippingPrice;
+
+    productTotal.textContent =
+        "$" + itemCost.toFixed(2);
+
+    shippingTotal.textContent =
+        "$" + shippingPrice.toFixed(2);
+
+    grandTotal.textContent =
+        "$" + finalTotal.toFixed(2);
+}
+
+productSelect.addEventListener(
+    "change",
+    updateTotals
+);
+
+shippingSelect.addEventListener(
+    "change",
+    updateTotals
+);
+
+quantityInput.addEventListener(
+    "input",
+    updateTotals
+);
+
+updateTotals();
+
+document
+.getElementById("checkoutForm")
+.addEventListener(
+"submit",
+function(event){
+
+event.preventDefault();
+
+const order = {
+
+name:
+document.getElementById(
+"fullname"
+).value,
+
+email:
+document.getElementById(
+"email"
+).value,
+
+address:
+document.getElementById(
+"address"
+).value,
+
+city:
+document.getElementById(
+"city"
+).value,
+
+state:
+document.getElementById(
+"state"
+).value,
+
+zip:
+document.getElementById(
+"zip"
+).value,
+
+product:
+productSelect.options[
+productSelect.selectedIndex
+].text,
+
+quantity:
+quantityInput.value,
+
+shipping:
+shippingSelect.options[
+shippingSelect.selectedIndex
+].text,
+
+total:
+grandTotal.textContent
+
+};
+
+localStorage.setItem(
+"latestOrder",
+JSON.stringify(order)
+);
+
+document.getElementById(
+"successMessage"
+).innerHTML =
+"✅ Thank you! Your order has been placed successfully.";
+
+document.getElementById(
+"checkoutForm"
+).reset();
+
+updateTotals();
+
+});
+const thumbButtons =
+document.querySelectorAll(
+    ".thumb-btn"
+);
+
+thumbButtons.forEach(button => {
+
+    button.addEventListener(
+        "click",
+        () => {
+
+            currentImage =
+            Number(
+                button.dataset.index
+            );
+
+            updateGallery();
+
+        }
+    );
+
+});
